@@ -63,7 +63,7 @@ for i in range(1,30):
 Для каждой из вышеперечисленных view нужно создать отдельный шаблон, отрисовывающий HTML данной страницы. В шаблонах **не должно быть** дублирования HTML - для этого следует использовать наследование шаблонов и подшаблоны (include). В шаблонах должны быть прописаны гиперссылки для переходов на другие страницы. URL **не хардкодить**, вместо этого использовать тэг **url**.
 
 ### 6. Функция пагинации
-Общим функционалом для этих страниц является пагинация. Поэтому функционал пагинации следует вынести в отдельную функцию, которая будет принимать список объектов (или **query-set**), объект запроса (**request**) и будет возвращать нужную страницу и данные для шаблона пагинатора. Некорректные параметры пагинации нужно заменять на значения по-умолчанию и необходимо обработать исключения [**PageNotAnInteger** и **EmptyPage**](https://docs.djangoproject.com/en/5.0/ref/paginator/#django.core.paginator.Paginator.page). Cигнатура функции должна быть следующей:
+Общим функционалом для этих страниц является пагинация. Поэтому функционал пагинации следует вынести в отдельную функцию, которая будет принимать список объектов (или **query-set**), объект запроса (**request**) и будет возвращать нужную страницу и данные для шаблона пагинатора. Некорректные параметры пагинации нужно заменять на значения по-умолчанию и необходимо обработать исключения [**PageNotAnInteger** и **EmptyPage**](https://docs.djangoproject.com/en/5.2/ref/paginator/#django.core.paginator.Paginator.page). Cигнатура функции должна быть следующей:
 
 ```Python
 def paginate(objects_list, request, per_page=10):
@@ -96,7 +96,7 @@ def paginate(objects_list, request, per_page=10):
 - корректная обработка “неправильных” параметров - 1.
 
 ### 8. Полезные ссылки
-- Туториал по [Django Views](https://docs.djangoproject.com/en/5.0/intro/tutorial03/);
-- Документация по [шаблонам](https://docs.djangoproject.com/en/5.0/ref/templates/language/);
-- [Наследование шаблонов](https://docs.djangoproject.com/en/5.0/ref/templates/language/#template-inheritance);
-- [Постраничный вывод (пагинация)](https://docs.djangoproject.com/en/5.0/topics/pagination/).
+- Туториал по [Django Views](https://docs.djangoproject.com/en/5.2/intro/tutorial03/);
+- Документация по [шаблонам](https://docs.djangoproject.com/en/5.2/ref/templates/language/);
+- [Наследование шаблонов](https://docs.djangoproject.com/en/5.2/ref/templates/language/#template-inheritance);
+- [Постраничный вывод (пагинация)](https://docs.djangoproject.com/en/5.2/topics/pagination/).
